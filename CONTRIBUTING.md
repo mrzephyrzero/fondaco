@@ -49,7 +49,9 @@ gives you a database with the demo dataset and the read-only role.
    Dependencies table in `DECISIONS.md`. Prefer the standard library. Optional
    integrations go in an extra, imported only when selected.
 5. **The repository layout is fixed.** No new top-level directories; see
-   `CLAUDE.md` for the map.
+   `CLAUDE.md` for the map. Coding agents also follow `AGENTS.md` and the skills
+   in `.agents/skills/`; the vocabulary is `GLOSSARY.md`, and design decisions
+   that need more than one line go to `docs/adr/`.
 6. **Every source file carries the SPDX header** (`# SPDX-License-Identifier:
    Apache-2.0` and the copyright line). All contributions are under Apache-2.0.
 7. **No real data, credentials or internal references** in code, tests or

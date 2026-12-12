@@ -31,5 +31,7 @@ STATE.local.md
 
 # Audits and study notes written for the author, not for a reader of the repo.
 # The whole directory, so a new audit is private by default rather than by
-# someone remembering to add its filename here.
-docs/
+# someone remembering to add its filename here. The one exception is docs/adr/:
+# architecture decision records are written for readers of the repo.
+docs/*
+!docs/adr/
