@@ -4,7 +4,7 @@
 
 ## Session start (every session)
 
-Read ONLY: this file, `STATE.md`, and the design doc(s) relevant to the work at hand. Do not re-read the whole repo.
+Read ONLY: this file, `STATE.md`, `AGENTS.md`, `GLOSSARY.md`, and the design doc(s) relevant to the work at hand. Do not re-read the whole repo.
 
 ## Operating rules (not optional)
 
@@ -16,6 +16,10 @@ Read ONLY: this file, `STATE.md`, and the design doc(s) relevant to the work at 
 6. **No new dependencies without justification.** Every package gets one line of rationale in `DECISIONS.md`. Prefer stdlib.
 7. **Tests accompany code in the same session** — Phase 7 is adversarial testing, not first testing.
 8. **Commit style:** small commits, imperative messages, phase-prefixed (`P3: add plan executor happy path`).
+9. **`AGENTS.md` binds Claude Code too.** In particular: no fail-open fallback on any error path or configuration value, and no non-deterministic or heuristic dependency (clock, randomness, network, LLM, row or iteration order, ML classifiers) in validation, labeling, policy, approval or audit sealing/verification. These rules add to rules 4–6; they never relax them.
+10. **Mandatory skills** (`.agents/skills/`, loaded by Claude Code through `.claude/skills/`): `/grill-with-docs` before any new DSL/SQL construct, allowed function, label/policy/guard/approval rule or audit-log change; `domain-modeling` whenever the DSL grammar, policy model or audit record is touched; `tdd` for every change to the core; `/adversarial-security-audit` before any merge to `main`.
+11. **A core feature is closed only when** the entire test suite passes with the PostgreSQL integration tests enabled (plus `ruff check .` and `ruff format --check .`) **and** `/adversarial-security-audit` has run on the final commit with no open `crit`/`high` finding. See `AGENTS.md` §4.
+12. **Use the terms of `GLOSSARY.md`.** A rule marked `[DA DEFINIRE CON /grill-with-docs]` there is not formalized: do not rely on it or implement it before its ADR exists in `docs/adr/`.
 
 ## Context hygiene
 
@@ -60,7 +64,10 @@ New phase → new session. Mid-phase resume → read `STATE.md` first. Never pas
   scenarios.md            # 10 scripted demo questions
 /tests/
   unit/  integration/  adversarial/
-CLAUDE.md  STATE.md  DECISIONS.md  ROADMAP.md  SECURITY.md  README.md
+/docs/adr/                # Architecture decision records (the rest of /docs is gitignored)
+/.agents/skills/          # Agent skills: grill-with-docs, domain-modeling, tdd, adversarial-security-audit
+/.claude/skills           # Symlink to ../.agents/skills (Claude Code discovery)
+CLAUDE.md  AGENTS.md  GLOSSARY.md  STATE.md  DECISIONS.md  ROADMAP.md  SECURITY.md  README.md
 CONTRIBUTING.md  LICENSE  NOTICE  Dockerfile  docker-compose.yml  docker-compose.demo.yml
 ```
 

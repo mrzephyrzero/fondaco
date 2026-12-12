@@ -507,6 +507,7 @@ ships *because* it shows real bugs caught, not despite it. Known residual risks:
 | `api/` | FastAPI app + Jinja/htmx approval & audit UI + JSON API v1 + MCP server (`mcp_server`) + `fondaco` CLI (`cli`) and `fondaco demo` (`demo`) |
 | `demo/` | Synthetic dataset loader + the 10 scripted `scenarios.md` |
 | `tests/` | `unit/`, `integration/`, `adversarial/` |
+| `GLOSSARY.md`, `AGENTS.md`, `.agents/skills/`, `docs/adr/` | Ubiquitous language, rules for coding agents, agent skills, architecture decision records |
 
 Config surface is documented in `.env.example`.
 
