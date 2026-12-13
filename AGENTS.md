@@ -84,6 +84,16 @@ The skills live in `.agents/skills/` (mirrored for Claude Code at
 | `tdd` | Every change to the validator, SQL front end, policy, guards, approval policy, any SQL the boundary or an adapter runs, and audit sealing/verification. | Yes — Red-Green-Refactor, with malformed-input, tampering and PostgreSQL concurrency tests. |
 | `/adversarial-security-audit` | Before every merge to `main` and before a core feature is declared done. | Yes — any `crit`/`high` finding blocks. |
 
+Three more skills govern public text (README, docs, release notes, launch
+posts). They do not touch code, but they bind every agent that writes for
+readers outside the repository:
+
+| Skill | When | Blocking? |
+|---|---|---|
+| `/de-slop` (`de-slop-security`) | Last pass on any external text: `README.md`, `SECURITY.md`, `CHANGELOG.md`, `docs/adr/`, release notes, posts. | Yes — a claim without evidence in the repository is removed, never softened. |
+| `readme-airlock` | Creating or restructuring `README.md` or a public docs page. | Yes — fixed section order; stop and show the outline before rewriting `README.md`. |
+| `launch-post-airlock` | Drafting a Show HN, r/netsec, r/selfhosted or r/LocalLLaMA post, or a release announcement. | Yes — author interview first; the agent drafts, never posts. |
+
 ## 4. Definition of done for a change to the core
 
 "The core" is `boundary/`, `executor/`, `planner/` (prompt and schema
