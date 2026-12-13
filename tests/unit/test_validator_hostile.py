@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Checkpoint P1: negative-case suite — every hostile input must be rejected.
 
 Each case mutates the known-good plan (or replaces it outright) and names

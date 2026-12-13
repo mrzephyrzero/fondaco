@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """DuckDB adapter: a local, zero-install source, strictly read-only.
 
 DuckDB runs inside the boundary's own process and, left at its defaults, can
@@ -87,7 +87,7 @@ def _duckdb():
         import duckdb
     except ImportError as exc:
         raise AdapterError(
-            "connection", "DuckDB adapter needs: pip install 'fondaco[duckdb]'"
+            "connection", "DuckDB adapter needs: pip install 'llm-airlock[duckdb]'"
         ) from exc
     return duckdb
 

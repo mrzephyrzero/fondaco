@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Google BigQuery adapter (google-cloud-bigquery), strictly read-only.
 
 Defense in depth, outermost first:
@@ -126,7 +126,7 @@ class BigQueryAdapter:
                 from google.cloud import bigquery
             except ImportError as exc:
                 raise AdapterError(
-                    "connection", "BigQuery adapter needs: pip install 'fondaco[bigquery]'"
+                    "connection", "BigQuery adapter needs: pip install 'llm-airlock[bigquery]'"
                 ) from exc
             self._bq = bigquery
         return self._bq

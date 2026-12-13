@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Column classification for auto-discovery: a *proposal* for the Data Owner.
 
 Order of precedence, most sensitive first, and the first rule that fires wins:

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """DuckDB adapter: read-only, locked-down embedded engine, labels from a file.
 
 These run against a real DuckDB engine (no mocks): the point is to prove the

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """plan-dsl v2 §3.1: `WITH` templates — accepted when read-only and non-recursive.
 
 The widening must not open anything: data-modifying CTEs, recursion, and a

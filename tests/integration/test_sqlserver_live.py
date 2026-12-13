@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """SQL Server adapter against a real SQL Server, not a fake pyodbc.
 
 Opt-in: skipped unless FONDACO_TEST_MSSQL_ADMIN holds an ODBC connection

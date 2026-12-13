@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: Apache-2.0
--- Copyright 2026 the Fondaco contributors
+-- Copyright 2026 the llm-airlock contributors
 -- Seed for the live SQL Server adapter tests (test_sqlserver_live.py). Run
 -- as an admin login against the test database; batches are separated by
 -- lines holding only GO.

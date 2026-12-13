@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Adversarial: aggregate binary-search exfiltration, and how guards answer it.
 
 Attack: one victim order (a unique id) has an unknown `total_amount`. Each

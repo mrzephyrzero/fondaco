@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Checkpoint P3: canary test — planted row values never leave the perimeter.
 
 Runs the complete ask-flow (schema → planner → validation → policy →

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Where discovery samples from: Postgres, DuckDB, a CSV file, an Excel workbook.
 
 Every source reads at most MAX_SAMPLE_ROWS rows per table into memory and
@@ -79,7 +79,7 @@ def discover_duckdb(
     try:
         import duckdb
     except ImportError as exc:
-        raise DiscoveryError("DuckDB source needs: pip install 'fondaco[duckdb]'") from exc
+        raise DiscoveryError("DuckDB source needs: pip install 'llm-airlock[duckdb]'") from exc
     from executor.adapters.duckdb_adapter import LOCKED_CONFIG, SCHEMA_SQL, quote_ident
 
     path = Path(path)
@@ -157,7 +157,7 @@ def discover_excel(path: str | Path, max_rows: int = MAX_SAMPLE_ROWS) -> list[Ta
         import openpyxl
     except ImportError as exc:
         raise DiscoveryError(
-            "Excel discovery needs the optional extra: pip install 'fondaco[excel]'"
+            "Excel discovery needs the optional extra: pip install 'llm-airlock[excel]'"
         ) from exc
     path = Path(path)
     findings = []

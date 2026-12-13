@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Plan validation against the Plan DSL (design/plan-dsl.md §4).
 
 Three layers, all mandatory: JSON Schema (boundary/plan_schema.json),

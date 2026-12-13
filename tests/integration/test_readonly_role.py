@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Checkpoint P2: the DB user provably cannot write — denial at the DB layer."""
 
 import pytest

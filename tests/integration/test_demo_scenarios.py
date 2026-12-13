@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Demo scenarios end-to-end through the REAL boundary (keyless, CI-friendly).
 
 Drives all ten fixture questions through create_app with the DemoPlanner —

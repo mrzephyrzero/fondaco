@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Phase 7 adversarial suite — attacks on the boundary and their outcomes.
 
 Each test corresponds to an entry in design/threat-model.md. The headline is

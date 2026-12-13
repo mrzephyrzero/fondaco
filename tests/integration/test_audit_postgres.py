@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 # ruff: noqa: S106, S608 — constant identifiers and demo-grade role passwords (see .env.example)
 """PostgreSQL audit backend: append-only enforced by the database itself.
 

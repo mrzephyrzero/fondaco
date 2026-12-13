@@ -1,12 +1,22 @@
 # Changelog
 
-All notable changes to Fondaco are recorded here. The format follows
+All notable changes to llm-airlock (named Fondaco up to v1.0) are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
-[Semantic Versioning](https://semver.org/). For Fondaco, the public interface
+[Semantic Versioning](https://semver.org/). For llm-airlock, the public interface
 that a version number protects is the three frozen documents in `design/`, the
-`/api/v1` JSON API, the MCP tools and the `fondaco` CLI.
+`/api/v1` JSON API, the MCP tools and the `llm-airlock` CLI.
 
 ## [Unreleased]
+
+### Changed
+
+- Renamed from Fondaco to **llm-airlock**: PyPI distribution `llm-airlock`, CLI
+  `llm-airlock` / `llm-airlock-mcp`, MCP server name `llm-airlock` and tools
+  `airlock_list_schemas`, `airlock_propose_plan`, `airlock_get_plan_status`,
+  `airlock_execute_plan`, UI title, container user `airlock`. Configuration keeps
+  the `FONDACO_` prefix, the Postgres demo roles and audit schema keep their
+  names, schema files keep `format: fondaco-annotations`, and the frozen design
+  documents keep the original name. v1.0.0 was never published under the old name.
 
 ## [1.0.0] — 2026-11-17
 

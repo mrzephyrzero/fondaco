@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Semantic-metadata overlay for adapters (adapter-contract v1 §2.1).
 
-A Data Owner reviews the proposal written by `fondaco discover`, edits it, and
+A Data Owner reviews the proposal written by `llm-airlock discover`, edits it, and
 points `FONDACO_SCHEMA_ANNOTATIONS` at the result. The overlay contributes
 *only* `enum_values` and `business_description`. It never sets, raises or
 lowers a label: labels come from the source (Postgres comments) and stay the

@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Labels kept in a file, for sources that have no place to store them.
 
 Postgres, SQL Server and BigQuery carry labels in the catalog itself (column
 comments / descriptions). An embedded DuckDB file or a folder of CSVs does
 not, so the DuckDB adapter reads them from a reviewed `schema.yaml` (or
-`.json`) in the `fondaco-annotations` format that `fondaco discover` writes:
+`.json`) in the `fondaco-annotations` format that `llm-airlock discover` writes:
 
     format: fondaco-annotations
     version: 1
@@ -72,7 +72,7 @@ def _parse(path: Path, text: str) -> object:
             import yaml
         except ImportError as exc:
             raise SchemaFileError(
-                "YAML schema files need PyYAML: pip install 'fondaco[duckdb]'"
+                "YAML schema files need PyYAML: pip install 'llm-airlock[duckdb]'"
             ) from exc
         try:
             return yaml.safe_load(text)  # safe_load: no object construction

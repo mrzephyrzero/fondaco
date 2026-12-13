@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
-"""`fondaco demo`, end to end: the scripted attacks against the real boundary.
+# Copyright 2026 the llm-airlock contributors
+"""`llm-airlock demo`, end to end: the scripted attacks against the real boundary.
 
 The demo's fixture planner plays a hijacked LLM: each attack is the plan an
 attacker would have it emit. This drives every scripted prompt through

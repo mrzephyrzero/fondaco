@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Strict, parse-only SQL front end shared by the validator and the policy engine.
 
 Templates are LLM output and therefore hostile. This module turns one into a

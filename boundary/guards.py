@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Cardinality thresholds and per-session query budgets.
 
 Honest mitigation, not a solution: a *sequence* of individually legal

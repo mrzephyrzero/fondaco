@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 name: CI
 
 on:
@@ -43,9 +43,9 @@ jobs:
         run: pytest -q --cov=boundary --cov=executor --cov-branch --cov-report=term-missing
       - name: Smoke-test the CLI and the zero-config demo dataset
         run: |
-          fondaco --help
-          fondaco demo --build-only --data-dir "$RUNNER_TEMP/demo"
-          fondaco discover --duckdb "$RUNNER_TEMP/demo/demo.duckdb" --format yaml > /dev/null
+          llm-airlock --help
+          llm-airlock demo --build-only --data-dir "$RUNNER_TEMP/demo"
+          llm-airlock discover --duckdb "$RUNNER_TEMP/demo/demo.duckdb" --format yaml > /dev/null
 
   docker:
     # The image is the install story for most readers: build it and run the
@@ -54,11 +54,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build the image
-        run: docker build -t fondaco:ci .
+        run: docker build -t llm-airlock:ci .
       - name: Smoke-test the demo in the container
         run: |
-          docker run -d --name demo -p 127.0.0.1:8000:8000 fondaco:ci \
-            fondaco demo --host 0.0.0.0 --port 8000 --data-dir /data
+          docker run -d --name demo -p 127.0.0.1:8000:8000 llm-airlock:ci \
+            llm-airlock demo --host 0.0.0.0 --port 8000 --data-dir /data
           for _ in $(seq 1 30); do curl -fsS http://127.0.0.1:8000/health && break; sleep 1; done
           curl -fsS http://127.0.0.1:8000/health
           # Unprivileged, and the UI demands a sign-in.
@@ -66,7 +66,7 @@ jobs:
           curl -fsS http://127.0.0.1:8000/login | grep -q 'name="token"'
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/)" = 303
           docker logs demo | grep -q 'approver token'
-          docker exec demo fondaco mcp --help > /dev/null
+          docker exec demo llm-airlock mcp --help > /dev/null
       - name: Container logs
         if: always()
         run: docker logs demo || true

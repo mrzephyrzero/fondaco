@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """PostgresAdapter faults that need no database: each surfaces as AdapterError.
 
 Faults that only a live Postgres can produce — a failing catalog read, a

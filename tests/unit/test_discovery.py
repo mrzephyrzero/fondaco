@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Auto-discovery: local, deterministic classification proposals.
 
 Synthetic data only. Every check-digit value is either a published example

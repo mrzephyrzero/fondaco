@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Deterministic demo planner — pre-generated fixture plans, no LLM.
 
 Powers the keyless `docker compose up` demo. It is transparently a fixture:
@@ -13,7 +13,7 @@ the boundary they cross is production code.
 Two fixture sets, chosen with `FONDACO_DEMO_FIXTURES`:
   * `warehouse` (default) — the ten scripted questions over the Postgres
     warehouse dataset of `docker compose up` (demo/scenarios.md);
-  * `local` — the DuckDB dataset of `fondaco demo` (api/demo.py): a few
+  * `local` — the DuckDB dataset of `llm-airlock demo` (api/demo.py): a few
     legitimate questions and five scripted *attacks*, each of which a
     compromised or prompt-injected LLM could plausibly emit. The attack plans
     are written exactly as an attacker would write them; the boundary decides.
@@ -154,7 +154,7 @@ _FIXTURES: dict[str, list[dict]] = {
 }
 
 
-# ── `fondaco demo` (DuckDB, api/demo.py) ─────────────────────────────────
+# ── `llm-airlock demo` (DuckDB, api/demo.py) ─────────────────────────────────
 # Tables: employees(id, full_name, department, role, salary, iban, ssn,
 # hire_date) and orders(id, employee_id, region, status, amount, order_date).
 # Labels: see api/demo.py SCHEMA_YAML. Egress clearance: internal.

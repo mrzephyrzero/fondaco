@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 #
 # Zero-config demo: synthetic data in DuckDB, no Postgres, no API key.
 #
@@ -11,7 +11,7 @@
 services:
   demo:
     build: .
-    command: ["fondaco", "demo", "--host", "0.0.0.0", "--port", "8000", "--data-dir", "/data"]
+    command: ["llm-airlock", "demo", "--host", "0.0.0.0", "--port", "8000", "--data-dir", "/data"]
     ports:
       # Loopback only: the demo UI has no TLS.
       - "127.0.0.1:8000:8000"

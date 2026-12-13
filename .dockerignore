@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 #
 # The image COPYs only the four packages it runs; this keeps everything else
 # out of the build context, above all .env (API keys, HMAC key) and the
