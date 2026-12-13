@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Wholesale audit forgery (threat model 13b) against the HMAC chain.
 
 Under the v0 chain (bare SHA-256, no key) anyone with write access who knew

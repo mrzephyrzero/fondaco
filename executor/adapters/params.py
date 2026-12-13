@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Plan parameters → driver-level bound parameters, for any driver's marker style.
 
 Plan templates carry `%(name)s` placeholders (plan-dsl §3.1). Drivers that use

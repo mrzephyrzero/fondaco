@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Append-only audit log: an HMAC-SHA256 chain with external anchoring.
 
 Every boundary crossing is logged: question, generated plan, validation

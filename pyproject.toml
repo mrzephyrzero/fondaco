@@ -1,15 +1,15 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 [project]
-name = "fondaco"
+name = "llm-airlock"
 version = "1.0.0"
 description = "A data boundary for AI agents over SQL: the LLM plans blind, the boundary validates, labels, approves and audits. Data stays home. Plans cross."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.12"
-authors = [{ name = "the Fondaco contributors" }]
+authors = [{ name = "the llm-airlock contributors" }]
 keywords = [
-    "ai-security", "data-governance", "mcp", "model-context-protocol", "llm",
+    "ai-security", "data-governance", "mcp", "model-context-protocol", "llm", "llm-security", "ai-agents",
     "text-to-sql", "data-classification", "pii", "audit-log", "agents",
 ]
 classifiers = [
@@ -38,17 +38,17 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/mrzephyrzero/fondaco"
-Documentation = "https://github.com/mrzephyrzero/fondaco#readme"
-Source = "https://github.com/mrzephyrzero/fondaco"
-Issues = "https://github.com/mrzephyrzero/fondaco/issues"
-Changelog = "https://github.com/mrzephyrzero/fondaco/blob/main/CHANGELOG.md"
-"Threat model" = "https://github.com/mrzephyrzero/fondaco/blob/main/design/threat-model.md"
+Homepage = "https://github.com/mrzephyrzero/llm-airlock"
+Documentation = "https://github.com/mrzephyrzero/llm-airlock#readme"
+Source = "https://github.com/mrzephyrzero/llm-airlock"
+Issues = "https://github.com/mrzephyrzero/llm-airlock/issues"
+Changelog = "https://github.com/mrzephyrzero/llm-airlock/blob/main/CHANGELOG.md"
+"Threat model" = "https://github.com/mrzephyrzero/llm-airlock/blob/main/design/threat-model.md"
 
 [project.optional-dependencies]
-# Excel sources for `fondaco discover` only; the boundary never imports it.
+# Excel sources for `llm-airlock discover` only; the boundary never imports it.
 excel = ["openpyxl>=3.1,<4"]
-# MCP server (`fondaco mcp` / `fondaco-mcp`); a separate process that only talks to the boundary's JSON API.
+# MCP server (`llm-airlock mcp` / `llm-airlock-mcp`); a separate process that only talks to the boundary's JSON API.
 mcp = ["mcp>=2.3,<3"]
 # Read-only source adapters, imported only when selected with FONDACO_ADAPTER.
 sqlserver = ["pyodbc>=5.2,<6"]
@@ -57,8 +57,8 @@ bigquery = ["google-cloud-bigquery>=3.30,<4"]
 duckdb = ["duckdb>=1.1,<2", "pyyaml>=6,<7"]
 
 [project.scripts]
-fondaco = "api.cli:main"
-fondaco-mcp = "api.mcp_server:main"
+llm-airlock = "api.cli:main"
+llm-airlock-mcp = "api.mcp_server:main"
 
 [dependency-groups]
 dev = [

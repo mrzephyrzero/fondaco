@@ -1,4 +1,4 @@
--- Fondaco demo dataset: synthetic warehouse schema with label annotations.
+-- llm-airlock demo dataset: synthetic warehouse schema with label annotations.
 -- Labels ride on COMMENTs as 'label:<level> <optional description>'.
 -- Anything without a label annotation is treated as restricted (fail closed).
 

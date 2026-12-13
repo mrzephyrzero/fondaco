@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Adapter contract types — a transcription of design/adapter-contract.md §2.
 
 These shapes are frozen by the interface; do not extend them here without a

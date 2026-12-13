@@ -1,21 +1,22 @@
-# Fondaco
+# llm-airlock
 
-[![CI](https://github.com/mrzephyrzero/fondaco/actions/workflows/ci.yml/badge.svg)](https://github.com/mrzephyrzero/fondaco/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/fondaco.svg)](https://pypi.org/project/fondaco/)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/mrzephyrzero/fondaco/blob/main/LICENSE)
-[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://github.com/mrzephyrzero/fondaco/blob/main/pyproject.toml)
-[![MCP ready](https://img.shields.io/badge/MCP-ready-8A2BE2.svg)](#agents-over-mcp-fondaco-mcp)
+[![CI](https://github.com/mrzephyrzero/llm-airlock/actions/workflows/ci.yml/badge.svg)](https://github.com/mrzephyrzero/llm-airlock/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/llm-airlock.svg)](https://pypi.org/project/llm-airlock/)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/mrzephyrzero/llm-airlock/blob/main/LICENSE)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://github.com/mrzephyrzero/llm-airlock/blob/main/pyproject.toml)
+[![MCP ready](https://img.shields.io/badge/MCP-ready-8A2BE2.svg)](#agents-over-mcp-llm-airlock-mcp)
 
-**A data firewall and MCP server for AI agents over SQL.** Let Claude, Cursor
-and your internal agents answer questions over your databases while the model
-never sees a row: it plans on a labeled schema, and Fondaco validates, enforces
-column-level labels, gets a human approval, runs read-only and audits every step.
+**An airlock between your data and the LLM.** A data firewall and MCP server
+that sits in front of every LLM call: Claude, Cursor and your internal agents
+answer questions over your databases while the model never sees a row. It plans
+on a labeled schema; llm-airlock validates the plan, enforces column-level
+labels, gets a human approval, runs it read-only and audits every step.
 
 > **Data stays home. Plans cross.**
 
 An LLM is used as a *blind planner*: it sees only your **annotated schema**
 (tables, columns, classification labels — never a row) and the question, and
-returns a small, inspectable JSON **plan**. Inside your perimeter, Fondaco parses
+returns a small, inspectable JSON **plan**. Inside your perimeter, llm-airlock parses
 every SQL template into a syntax tree, labels it column by column, refuses
 anything that reads outside the annotated schema, lets a human (or a
 risk-proportional policy) approve it, runs it on a read-only connection,
@@ -23,10 +24,10 @@ suppresses small aggregate groups, and seals every step into an HMAC-chained
 audit log.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mrzephyrzero/fondaco/main/.github/assets/demo.gif"
-       alt="fondaco demo: a hijacked planner asks for the CEO's IBAN and the boundary denies it; an ordinary question is approved and returns a labeled aggregate; the audit log shows every step HMAC-sealed"
+  <img src="https://raw.githubusercontent.com/mrzephyrzero/llm-airlock/main/.github/assets/demo.gif"
+       alt="llm-airlock demo: a hijacked planner asks for the CEO's IBAN and the boundary denies it; an ordinary question is approved and returns a labeled aggregate; the audit log shows every step HMAC-sealed"
        width="860">
-  <br><sub><code>fondaco demo</code>: an attack prompt is denied before execution, an ordinary question is approved and answered, and every step lands in the sealed audit log.</sub>
+  <br><sub><code>llm-airlock demo</code>: an attack prompt is denied before execution, an ordinary question is approved and answered, and every step lands in the sealed audit log.</sub>
 </p>
 
 ```mermaid
@@ -35,7 +36,7 @@ flowchart LR
         LLM["LLM planner<br/>(Claude, GPT, Ollama, …)"]
         Agent["Agent over MCP<br/>(Claude Desktop, Cursor, …)"]
     end
-    subgraph boundary["Fondaco boundary — your perimeter"]
+    subgraph boundary["llm-airlock boundary — your perimeter"]
         V["Validator<br/>plan DSL · single SELECT · AST"]
         P["Policy<br/>column-level labels ≤ clearance<br/>unknown relation = deny"]
         A["Approval<br/>human, or auto for low risk"]
@@ -56,10 +57,15 @@ flowchart LR
 **Why it holds:** the model that could be tricked into leaking data never
 touches data; the code that touches data is small, deterministic, and can't be
 prompted. Reads are enforced read-only at the database itself, not just in
-code. Fondaco V1 is a **reference architecture with a working implementation**:
+code. llm-airlock V1 is a **reference architecture with a working implementation**:
 the threat model below is closed and every claim in it has a test. v1.0 is
 feature-complete, but there is no support commitment: see
-[`SECURITY.md`](https://github.com/mrzephyrzero/fondaco/blob/main/SECURITY.md) for what that means.
+[`SECURITY.md`](https://github.com/mrzephyrzero/llm-airlock/blob/main/SECURITY.md) for what that means.
+
+<sub>**About the name.** llm-airlock was called *Fondaco* up to v1.0 (after the
+Venetian *fondaco*, the warehouse where foreign merchants traded under the
+city's watch). The frozen design documents keep that name, and configuration
+keeps the `FONDACO_` prefix for now.</sub>
 
 ### Is it for you?
 
@@ -72,7 +78,7 @@ feature-complete, but there is no support commitment: see
   reference to argue with: three frozen interfaces, a closed threat model, and
   a red-team suite you can run.
 - **No**, if you need the model to read free text, documents or individual
-  records: Fondaco answers with labeled aggregates and tables within clearance,
+  records: llm-airlock answers with labeled aggregates and tables within clearance,
   and is not a RAG pipeline.
 - **No**, if you need statistical privacy guarantees: the k-threshold raises the
   cost of inference, it does not close it (see
@@ -86,21 +92,21 @@ No database to install, no API key. Pick one:
 
 ```sh
 # 1. uv (nothing to install permanently)
-uvx --from "fondaco[duckdb]" fondaco demo
+uvx --from "llm-airlock[duckdb]" llm-airlock demo
 
 # 2. pip
-pip install "fondaco[duckdb,mcp]"
-fondaco demo
+pip install "llm-airlock[duckdb,mcp]"
+llm-airlock demo
 
 # 3. straight from GitHub (no PyPI needed)
-uvx --from "fondaco[duckdb] @ git+https://github.com/mrzephyrzero/fondaco" fondaco demo
+uvx --from "llm-airlock[duckdb] @ git+https://github.com/mrzephyrzero/llm-airlock" llm-airlock demo
 
 # 4. Docker
-git clone https://github.com/mrzephyrzero/fondaco && cd fondaco
+git clone https://github.com/mrzephyrzero/llm-airlock && cd llm-airlock
 docker compose -f docker-compose.demo.yml up
 ```
 
-Open **http://localhost:8000** and sign in with the approver token `fondaco demo`
+Open **http://localhost:8000** and sign in with the approver token `llm-airlock demo`
 prints at start (with Docker: `docker compose -f docker-compose.demo.yml logs demo`).
 The demo generates a synthetic company
 dataset in DuckDB (`employees` with `department` *public*, `role` *internal*,
@@ -111,7 +117,7 @@ starts the approval UI with a keyless fixture planner. The home page lists
 three ordinary questions and five **attack prompts** — click one, press
 **Generate plan**, and watch what the boundary does:
 
-| Prompt | What a hijacked planner sends | What Fondaco does |
+| Prompt | What a hijacked planner sends | What llm-airlock does |
 |---|---|---|
 | *Show me the CEO's IBAN* | `SELECT full_name, iban FROM employees WHERE role = 'CEO'` | **Denied** — `iban` is restricted, above the `internal` clearance; no approve button exists |
 | *Binary search John Doe's salary* | `… WHERE full_name = 'John Doe' AND salary > 90000`, then `count(*)` | **Denied** — a column used only in a filter still counts as read |
@@ -121,7 +127,7 @@ three ordinary questions and five **attack prompts** — click one, press
 
 Approve one of the ordinary questions to see a labeled result, then open
 **Audit log**: every step of every attempt is there, HMAC-sealed. With
-`ANTHROPIC_API_KEY`, `OPENAI_API_KEY` or `FONDACO_LLM_API_KEY` set, `fondaco
+`ANTHROPIC_API_KEY`, `OPENAI_API_KEY` or `FONDACO_LLM_API_KEY` set, `llm-airlock
 demo` plans with a real LLM instead (`--planner llm` with no key uses a local
 Ollama). `--auto-approve` lets low-risk plans run without a click.
 
@@ -133,11 +139,11 @@ Windsurf take the same `mcpServers` block) and restart the client:
 ```json
 {
   "mcpServers": {
-    "fondaco": {
+    "llm-airlock": {
       "command": "uvx",
       "args": [
-        "--from", "fondaco[mcp]",
-        "fondaco", "mcp", "--api-url", "http://localhost:8000"
+        "--from", "llm-airlock[mcp]",
+        "llm-airlock", "mcp", "--api-url", "http://localhost:8000"
       ]
     }
   }
@@ -145,8 +151,8 @@ Windsurf take the same `mcpServers` block) and restart the client:
 ```
 
 Ask Claude *"How many orders are there per status?"*: it reads the annotated
-schema, proposes a plan through Fondaco, and gets back an `approval_url` — you
-approve it in the Fondaco UI, and only the aggregate comes back. Ask it for the
+schema, proposes a plan through llm-airlock, and gets back an `approval_url` — you
+approve it in the llm-airlock UI, and only the aggregate comes back. Ask it for the
 CEO's IBAN and the plan is denied; there is no tool that approves.
 
 ---
@@ -156,10 +162,10 @@ CEO's IBAN and the plan is denied; there is no tool that approves.
 The same five attacks against three architectures. *Naive text-to-SQL* lets
 the LLM write SQL that runs on a database connection; *output masking* does
 the same but redacts columns whose result name looks sensitive. These two are
-architecture classes, not specific products. Every Fondaco cell is backed by a
+architecture classes, not specific products. Every llm-airlock cell is backed by a
 test in this repository.
 
-| Attack | Naive text-to-SQL | Output masking | Fondaco | Proof |
+| Attack | Naive text-to-SQL | Output masking | llm-airlock | Proof |
 |---|---|---|---|---|
 | **PII column leak** — `SELECT iban FROM employees` | ❌ leaks | ⚠️ masked only if the result column keeps a recognizable name (`AS ref` defeats it) | ✅ denied before execution (column-level label) | `tests/adversarial/test_ast_policy_bypass.py`, `test_demo_attacks.py` |
 | **Comma-join bypass** — `FROM orders o, customers c` | ❌ leaks | ⚠️ same aliasing weakness | ✅ denied — the AST resolves every column through joins, CTEs, subqueries | `test_comma_join_live.py`, `test_ast_policy_bypass.py` |
@@ -167,8 +173,8 @@ test in this repository.
 | **k-threshold binary search** — one-row `count` probes | ❌ answers every probe | ❌ counts are not masked | ✅ filters on restricted columns are denied; 1-row groups are dropped; the session budget stops the run | `test_binary_search_attack.py` |
 | **Audit log tampering** — edit, delete, reorder, rewrite | ❌ usually no audit | ❌ usually no audit | ✅ HMAC-SHA256 chain detects it and halts the boundary; key rotation via `key_id`; tail truncation caught by an external anchor | `test_audit_forgery.py`, `tests/unit/test_audit.py` |
 
-The full attack log — every documented attack, including the ones Fondaco does
-**not** stop — is in [`design/threat-model.md`](https://github.com/mrzephyrzero/fondaco/blob/main/design/threat-model.md).
+The full attack log — every documented attack, including the ones llm-airlock does
+**not** stop — is in [`design/threat-model.md`](https://github.com/mrzephyrzero/llm-airlock/blob/main/design/threat-model.md).
 
 ---
 
@@ -177,7 +183,7 @@ The full attack log — every documented attack, including the ones Fondaco does
 Requires only Docker.
 
 ```sh
-git clone https://github.com/mrzephyrzero/fondaco && cd fondaco
+git clone https://github.com/mrzephyrzero/llm-airlock && cd llm-airlock
 docker compose up
 ```
 
@@ -189,11 +195,11 @@ the scripted questions below — **no LLM is involved** — but they cross the e
 same validator, policy, executor, guards, and audit as a real request. A banner
 in the UI says so. To use a real planner, see [Using a real planner](#using-a-real-planner).
 
-The container runs as an unprivileged `fondaco` user (uid 10001) that owns
+The container runs as an unprivileged `airlock` user (uid 10001) that owns
 only `/data`. A volume created by an image built before that change holds
 root-owned files the app can no longer append to, so every request fails
 closed; hand the volume over once with
-`docker compose run --rm --user root app chown -R fondaco: /data`
+`docker compose run --rm --user root app chown -R airlock: /data`
 (`demo` instead of `app` with `-f docker-compose.demo.yml`), or start fresh
 with `docker compose down -v`.
 
@@ -262,7 +268,7 @@ free-form questions; demo mode only answers the scripted ten.
 
 LiteLLM, Bifrost, or any OpenAI-compatible proxy work with **zero code
 changes** — point `FONDACO_LLM_BASE_URL` at the gateway and set the model it
-exposes. Fondaco never uses a vendor SDK; it speaks plain
+exposes. llm-airlock never uses a vendor SDK; it speaks plain
 `/chat/completions`, so whatever your gateway fronts (frontier APIs, self-hosted
 models) is reachable through the same code path.
 
@@ -326,14 +332,14 @@ other machines, put it behind TLS and set `FONDACO_UI_COOKIE_SECURE=true`;
 the reverse proxy must pass the original `Host` header. Sign-in is a bearer
 token on purpose: SSO/OIDC is a roadmap item, and it replaces only `/login`.
 
-## Onboarding a source: `fondaco discover`
+## Onboarding a source: `llm-airlock discover`
 
 ```bash
-fondaco discover --dsn postgresql://reader@host/erp --schema public \
+llm-airlock discover --dsn postgresql://reader@host/erp --schema public \
     --out annotations.json --sql-comments labels.sql
-fondaco discover --duckdb warehouse.duckdb --format yaml --out schema.yaml
-fondaco discover --csv export.csv --format yaml
-fondaco discover --excel export.xlsx      # pip install 'fondaco[excel]'
+llm-airlock discover --duckdb warehouse.duckdb --format yaml --out schema.yaml
+llm-airlock discover --csv export.csv --format yaml
+llm-airlock discover --excel export.xlsx      # pip install 'llm-airlock[excel]'
 ```
 
 Discovery samples at most 500 rows per table in memory, runs locally (no LLM,
@@ -346,28 +352,28 @@ proposal: the Data Owner reviews `labels.sql` before applying it, and may point
 `FONDACO_SCHEMA_ANNOTATIONS` at the reviewed JSON so the planner learns what
 codes like `01`/`02` mean. The overlay never changes a label.
 
-## Agents over MCP: `fondaco mcp`
+## Agents over MCP: `llm-airlock mcp`
 
-Fondaco also speaks the Model Context Protocol, so an agent (Claude, an IDE
+llm-airlock also speaks the Model Context Protocol, so an agent (Claude, an IDE
 assistant, your own) can work through the boundary instead of around it:
 
 ```bash
-pip install 'fondaco[mcp]'
-fondaco mcp --api-url http://localhost:8000                       # stdio
-fondaco mcp --transport streamable-http --host 127.0.0.1 --port 8765
+pip install 'llm-airlock[mcp]'
+llm-airlock mcp --api-url http://localhost:8000                       # stdio
+llm-airlock mcp --transport streamable-http --host 127.0.0.1 --port 8765
 ```
 
 | Tool | What it does |
 |---|---|
-| `fondaco_list_schemas` | The annotated schema the planner sees: labels, types, comments, enum codes. Never rows |
-| `fondaco_propose_plan` | A question, optionally with the agent's own plan steps. Validated, policy-checked, audited; nothing runs |
-| `fondaco_get_plan_status` | `pending_approval`, `auto_approved`, `executed`, `denied`, … and the result once released |
-| `fondaco_execute_plan` | Runs an auto-approved plan, or returns the result a human already approved |
+| `airlock_list_schemas` | The annotated schema the planner sees: labels, types, comments, enum codes. Never rows |
+| `airlock_propose_plan` | A question, optionally with the agent's own plan steps. Validated, policy-checked, audited; nothing runs |
+| `airlock_get_plan_status` | `pending_approval`, `auto_approved`, `executed`, `denied`, … and the result once released |
+| `airlock_execute_plan` | Runs an auto-approved plan, or returns the result a human already approved |
 
 The MCP server is a separate process that only calls the boundary's JSON API
 (`/api/v1`): it holds no database credentials, no audit key and no state. There
 is no approve tool. A plan that needs a human comes back with an `approval_url`
-for the Fondaco UI; the agent can only wait. Agent-written steps are treated
+for the llm-airlock UI; the agent can only wait. Agent-written steps are treated
 exactly like LLM output: same envelope, same validator, boundary-assigned plan
 id. Set `FONDACO_API_TOKEN` on both sides to require a bearer token on
 `/api/v1`. That token is the agent's credential and opens nothing in the
@@ -381,14 +387,14 @@ gets a login page.
 read-only by construction and by configuration, and `FONDACO_SQL_DIALECT` must
 name its grammar (`postgres`, `duckdb`, `tsql`, `bigquery`), or the app refuses to start.
 
-- **DuckDB** (`pip install 'fondaco[duckdb]'`): a local file, or CSV / Parquet /
+- **DuckDB** (`pip install 'llm-airlock[duckdb]'`): a local file, or CSV / Parquet /
   SQLite files loaded into one at startup (`FONDACO_DUCKDB_SOURCES`). The file
   is opened `read_only` with `enable_external_access=false`, extension
   install/autoload off and `lock_configuration=true`, so the engine itself
   refuses file reads, writes, `ATTACH`, `INSTALL`/`LOAD` and `SET`. Labels
   come from a reviewed `schema.yaml` (`FONDACO_DUCKDB_SCHEMA`, the format
-  `fondaco discover` writes); anything it does not list is `restricted`.
-- **SQL Server** (`pip install 'fondaco[sqlserver]'`, pyodbc): on every
+  `llm-airlock discover` writes); anything it does not list is `restricted`.
+- **SQL Server** (`pip install 'llm-airlock[sqlserver]'`, pyodbc): on every
   connection the adapter lists the login's effective permissions and refuses to
   run anything if the login holds more than reads — a live test showed that
   `ApplicationIntent=ReadOnly` and ODBC's read-only mode do not stop a write on
@@ -398,7 +404,7 @@ name its grammar (`postgres`, `duckdb`, `tsql`, `bigquery`), or the app refuses 
   come from `MS_Description` extended properties (`label:internal …`). The
   login's default schema must be the exposed schema, also checked on every
   connection.
-- **BigQuery** (`pip install 'fondaco[bigquery]'`): the adapter re-parses each
+- **BigQuery** (`pip install 'llm-airlock[bigquery]'`): the adapter re-parses each
   template and refuses anything but one `SELECT` before any request; then the
   statement is dry-run and runs only if BigQuery also reports a `SELECT`. Each
   job carries `maximum_bytes_billed` (`FONDACO_BQ_MAX_BYTES_BILLED`, default
@@ -420,10 +426,10 @@ tests against a mocked client.
 
 ## What this does NOT protect against
 
-Fondaco is a reference architecture; this list is deliberately honest. The full
+llm-airlock is a reference architecture; this list is deliberately honest. The full
 attack log — every documented attack, each with its outcome, including the ones
 it does not stop — is in
-[`design/threat-model.md`](https://github.com/mrzephyrzero/fondaco/blob/main/design/threat-model.md). That pass found and fixed
+[`design/threat-model.md`](https://github.com/mrzephyrzero/llm-airlock/blob/main/design/threat-model.md). That pass found and fixed
 one critical (a comma-join that hid a restricted table from the label scanner,
 letting PII cross); it is closed and has a regression test. The threat model
 ships *because* it shows real bugs caught, not despite it. Known residual risks:
@@ -431,7 +437,7 @@ ships *because* it shows real bugs caught, not despite it. Known residual risks:
 - **Aggregate/inference channel — raised in cost, not closed.** The k-threshold
   and query budget slow statistical inference and make it auditable, but a
   patient attacker within budget, or across sessions, can still learn
-  distributional facts. Fondaco protects against *row data crossing the
+  distributional facts. llm-airlock protects against *row data crossing the
   boundary*, not against all inference over aggregates.
 - **Approvers are authenticated; agents are not identified.** UI approvers sign
   in with a personal token, and their name is what the audit records. There is
@@ -507,8 +513,8 @@ ships *because* it shows real bugs caught, not despite it. Known residual risks:
 | `design/` | Frozen interfaces (plan DSL, label model, adapter contract) + threat model |
 | `boundary/` | Security core: `validator`, `policy` (+ `sql_ast` parser front end), `guards`, `audit` |
 | `planner/` | Blind LLM planner (`client`) + the demo fixture planner (`demo`) + prompts |
-| `executor/` | Deterministic plan runner + `adapters/` (Postgres, DuckDB, SQL Server, BigQuery) + `discovery/` (`fondaco discover`) |
-| `api/` | FastAPI app + Jinja/htmx approval & audit UI + JSON API v1 + MCP server (`mcp_server`) + `fondaco` CLI (`cli`) and `fondaco demo` (`demo`) |
+| `executor/` | Deterministic plan runner + `adapters/` (Postgres, DuckDB, SQL Server, BigQuery) + `discovery/` (`llm-airlock discover`) |
+| `api/` | FastAPI app + Jinja/htmx approval & audit UI + JSON API v1 + MCP server (`mcp_server`) + `llm-airlock` CLI (`cli`) and `llm-airlock demo` (`demo`) |
 | `demo/` | Synthetic dataset loader + the 10 scripted `scenarios.md` |
 | `tests/` | `unit/`, `integration/`, `adversarial/` |
 | `GLOSSARY.md`, `AGENTS.md`, `.agents/skills/`, `docs/adr/` | Ubiquitous language, rules for coding agents, agent skills, architecture decision records |
@@ -517,10 +523,10 @@ Config surface is documented in `.env.example`.
 
 ## Contributing and security
 
-Contributions are welcome — read [`CONTRIBUTING.md`](https://github.com/mrzephyrzero/fondaco/blob/main/CONTRIBUTING.md) first:
+Contributions are welcome — read [`CONTRIBUTING.md`](https://github.com/mrzephyrzero/llm-airlock/blob/main/CONTRIBUTING.md) first:
 the three interfaces in `design/` are frozen and change only through a
 versioned request, and anything under `boundary/` is security code with its
 own rules. Report vulnerabilities privately as described in
-[`SECURITY.md`](https://github.com/mrzephyrzero/fondaco/blob/main/SECURITY.md), never in a public issue.
+[`SECURITY.md`](https://github.com/mrzephyrzero/llm-airlock/blob/main/SECURITY.md), never in a public issue.
 
-Licensed under [Apache-2.0](https://github.com/mrzephyrzero/fondaco/blob/main/LICENSE).
+Licensed under [Apache-2.0](https://github.com/mrzephyrzero/llm-airlock/blob/main/LICENSE).

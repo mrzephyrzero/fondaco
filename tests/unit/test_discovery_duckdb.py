@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
-"""`fondaco discover --duckdb`: local classification of a DuckDB file."""
+# Copyright 2026 the llm-airlock contributors
+"""`llm-airlock discover --duckdb`: local classification of a DuckDB file."""
 
 import json
 

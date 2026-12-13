@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Microsoft SQL Server adapter (pyodbc), strictly read-only.
 
 Defense in depth, outermost first:
@@ -160,7 +160,7 @@ class SqlServerAdapter:
             import pyodbc
         except ImportError as exc:
             raise AdapterError(
-                "connection", "SQL Server adapter needs: pip install 'fondaco[sqlserver]'"
+                "connection", "SQL Server adapter needs: pip install 'llm-airlock[sqlserver]'"
             ) from exc
         return pyodbc.connect, pyodbc.Error
 

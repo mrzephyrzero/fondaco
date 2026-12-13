@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Approver authentication for the approval UI.
 
 The UI is where a human approves a plan, so it is the one surface an agent

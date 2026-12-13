@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """PostgreSQL adapter implementing design/adapter-contract.md.
 
 Read-only defense in depth: the demo compose stack connects as a role

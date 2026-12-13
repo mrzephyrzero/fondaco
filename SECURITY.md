@@ -2,7 +2,7 @@
 
 ## Supported scope
 
-Fondaco is a **reference architecture with a working implementation**, not a
+llm-airlock is a **reference architecture with a working implementation**, not a
 hardened, maintained product. It demonstrates a data-boundary design for AI
 over enterprise data.
 
@@ -39,7 +39,7 @@ in place.
 
 ## Response expectation (honest)
 
-Fondaco is maintained by a single, unpaid maintainer as a reference project.
+llm-airlock is maintained by a single, unpaid maintainer as a reference project.
 There is **no SLA**. Reports are handled best-effort; acknowledgement may take
 days to weeks. A "critical" finding — one where row data can cross the
 boundary — takes priority over everything else, consistent with the project's

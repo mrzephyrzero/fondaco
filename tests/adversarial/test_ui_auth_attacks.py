@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Threat 25: an agent (or a hostile page) drives the approval UI.
 
 The attacker can reach the boundary over HTTP — it may even hold the

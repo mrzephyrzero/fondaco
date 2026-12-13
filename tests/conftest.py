@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Suite-wide setup.
 
 The audit log refuses to run without an HMAC key (boundary/audit.py), and

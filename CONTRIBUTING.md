@@ -1,6 +1,6 @@
-# Contributing to Fondaco
+# Contributing to llm-airlock
 
-Thanks for looking. Fondaco is a security boundary, so a few rules here are
+Thanks for looking. llm-airlock is a security boundary, so a few rules here are
 stricter than in most projects. They exist so that a reviewer can trust a
 change without re-deriving the whole threat model.
 
@@ -18,12 +18,12 @@ change without re-deriving the whole threat model.
 ## Setup
 
 ```sh
-git clone https://github.com/mrzephyrzero/fondaco && cd fondaco
+git clone https://github.com/mrzephyrzero/llm-airlock && cd llm-airlock
 python3.12 -m venv .venv && . .venv/bin/activate
 pip install --upgrade pip            # --group needs pip >= 25.1
 pip install -e . --group dev
 pytest                               # Postgres integration tests skip without a DSN
-fondaco demo                         # the zero-config demo, from your checkout
+llm-airlock demo                         # the zero-config demo, from your checkout
 ```
 
 The Postgres integration tests run when `FONDACO_TEST_DSN` and

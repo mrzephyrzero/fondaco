@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Escapes specific to embedded engines (DuckDB, SQLite).
 
 An embedded engine runs inside the boundary's own process and can read the

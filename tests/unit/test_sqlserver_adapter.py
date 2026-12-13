@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """SQL Server adapter against a fake pyodbc: read-only wiring, labels, limits, errors."""
 
 from datetime import date
@@ -253,7 +253,7 @@ def test_missing_driver_is_a_connection_error(monkeypatch):
     monkeypatch.setattr(builtins, "__import__", no_pyodbc)
     with pytest.raises(AdapterError) as err:
         SqlServerAdapter("Server=db;").get_schema()
-    assert "fondaco[sqlserver]" in str(err.value)
+    assert "llm-airlock[sqlserver]" in str(err.value)
 
 
 def test_capabilities_are_read_only():

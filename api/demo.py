@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
-"""`fondaco demo` — the whole boundary on synthetic data, in one command.
+# Copyright 2026 the llm-airlock contributors
+"""`llm-airlock demo` — the whole boundary on synthetic data, in one command.
 
-    fondaco demo [--host 127.0.0.1] [--port 8000] [--data-dir DIR]
+    llm-airlock demo [--host 127.0.0.1] [--port 8000] [--data-dir DIR]
                  [--planner auto|demo|llm] [--auto-approve]
 
 What it does:
@@ -43,7 +43,7 @@ APPROVER_TOKEN_NAME = "approver-token"  # noqa: S105 — a file name, not a secr
 DEMO_APPROVER = "demo"
 
 SCHEMA_YAML = """\
-# Labels for the `fondaco demo` dataset, in the format `fondaco discover`
+# Labels for the `llm-airlock demo` dataset, in the format `llm-airlock discover`
 # writes and the DuckDB adapter reads. Anything not listed is restricted.
 format: fondaco-annotations
 version: 1
@@ -177,7 +177,7 @@ def build_demo_dataset(data_dir: str | Path) -> tuple[Path, Path]:
     tmp.unlink(missing_ok=True)
     conn = duckdb.connect(str(tmp))
     try:
-        with tempfile.TemporaryDirectory(prefix="fondaco-demo-build-") as work:
+        with tempfile.TemporaryDirectory(prefix="llm-airlock-demo-build-") as work:
             for name, ddl, rows in (
                 (
                     "employees",
@@ -251,7 +251,7 @@ def planner_env(choice: str, env: dict) -> dict[str, str]:
 def demo_env(
     data_dir: Path, planner: str = "auto", auto_approve: bool = False, env: dict | None = None
 ) -> dict[str, str]:
-    """Everything `fondaco demo` sets. Values already in `env` are kept where sensible."""
+    """Everything `llm-airlock demo` sets. Values already in `env` are kept where sensible."""
     env = dict(os.environ if env is None else env)
     db_path, schema_path = data_dir / DB_NAME, data_dir / SCHEMA_NAME
     out = {
@@ -303,7 +303,8 @@ def _sign_in_line(data_dir: Path) -> str:
 
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="fondaco demo", description="Zero-config Fondaco demo on synthetic DuckDB data."
+        prog="llm-airlock demo",
+        description="Zero-config llm-airlock demo on synthetic DuckDB data.",
     )
     parser.add_argument("--host", default="127.0.0.1", help="bind address (default loopback)")
     parser.add_argument("--port", type=int, default=8000)
@@ -333,9 +334,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         import duckdb  # noqa: F401
     except ImportError:
-        print("fondaco demo needs DuckDB: pip install 'fondaco[duckdb]'", file=sys.stderr)
+        print("llm-airlock demo needs DuckDB: pip install 'llm-airlock[duckdb]'", file=sys.stderr)
         return 1
-    data_dir = args.data_dir or Path(tempfile.mkdtemp(prefix="fondaco-demo-"))
+    data_dir = args.data_dir or Path(tempfile.mkdtemp(prefix="llm-airlock-demo-"))
     db_path, schema_path = build_demo_dataset(data_dir)
     if args.build_only:
         print(f"dataset: {db_path}\nlabels:  {schema_path}")
@@ -345,14 +346,14 @@ def main(argv: list[str] | None = None) -> int:
     planner = os.environ.get("FONDACO_PLANNER", "demo")
     url_host = "localhost" if args.host in ("0.0.0.0", "127.0.0.1", "::") else args.host  # noqa: S104
     print(
-        "\n  Fondaco demo — data stays home, plans cross.\n"
+        "\n  llm-airlock demo — data stays home, plans cross.\n"
         f"  UI:        http://{url_host}:{args.port}\n"
         f"  data:      {data_dir}  (synthetic, DuckDB, opened read-only)\n"
         f"  labels:    {schema_path}\n"
         f"  planner:   {'fixtures (no LLM, no key)' if planner == 'demo' else 'LLM'}\n"
         f"  clearance: {os.environ['FONDACO_EGRESS_CLEARANCE']}\n"
         f"{_sign_in_line(data_dir)}"
-        f"  MCP:       fondaco mcp --api-url http://{url_host}:{args.port}\n",
+        f"  MCP:       llm-airlock mcp --api-url http://{url_host}:{args.port}\n",
         flush=True,
     )
     import uvicorn

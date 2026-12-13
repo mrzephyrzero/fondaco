@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Pick the source adapter from the environment: FONDACO_ADAPTER.
 
     postgres  (default)  DATABASE_URL
@@ -125,7 +125,7 @@ def _duckdb_from_env(env: dict, annotations: Annotations | None):
         )
     try:
         if sources:
-            workdir = Path(tempfile.mkdtemp(prefix="fondaco-duckdb-"))
+            workdir = Path(tempfile.mkdtemp(prefix="llm-airlock-duckdb-"))
             path = str(build_database(workdir / "sources.duckdb", sources))
         return DuckDBAdapter(
             path,

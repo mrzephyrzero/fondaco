@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Behaviour of the label analyser across SQL constructs (audit §3.2).
 
 These constructs were first pinned against the regex FROM/JOIN scanner, where

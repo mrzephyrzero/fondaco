@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """BigQuery adapter against a running BigQuery emulator, not a fake client.
 
 Opt-in: skipped unless FONDACO_TEST_BQ_EMULATOR names the emulator's REST

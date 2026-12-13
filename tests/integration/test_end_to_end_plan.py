@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Checkpoint P2: hand-written plans (no LLM) run end-to-end with labels."""
 
 from tests.integration.conftest import requires_db

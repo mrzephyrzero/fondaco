@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Semantic ENUM metadata (adapter-contract.md v1 §2.1).
 
 `enum_values` are the only column values the contract ever lets reach the

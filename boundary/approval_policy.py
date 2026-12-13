@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Risk-proportional approval: which allowed plans may skip the human.
 
 The default is unchanged from V1: every plan waits for a human

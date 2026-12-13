@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """API loop: ask → inspect → approve/reject, fully audited, fail closed.
 
 Checkpoint P4: a rejected plan is provably never executed — the fake

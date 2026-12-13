@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """CRIT-1 end-to-end against real Postgres: the comma-join exfil is denied.
 
 Proves three things: (1) the read-only role CAN read customers directly, so

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
-"""The `fondaco` dispatcher routes each subcommand and nothing else."""
+# Copyright 2026 the llm-airlock contributors
+"""The `llm-airlock` dispatcher routes each subcommand and nothing else."""
 
 import pytest
 
@@ -9,7 +9,7 @@ from api import cli
 
 def test_no_command_prints_usage_and_fails(capsys):
     assert cli.main([]) == 2
-    assert "usage: fondaco" in capsys.readouterr().out
+    assert "usage: llm-airlock" in capsys.readouterr().out
 
 
 def test_help(capsys):

@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
-"""`fondaco discover` — local schema classification for onboarding a source.
+# Copyright 2026 the llm-airlock contributors
+"""`llm-airlock discover` — local schema classification for onboarding a source.
 
-    fondaco discover --dsn postgresql://... [--schema public]
-    fondaco discover --duckdb warehouse.duckdb
-    fondaco discover --csv orders.csv [--table orders]
-    fondaco discover --excel export.xlsx
+    llm-airlock discover --dsn postgresql://... [--schema public]
+    llm-airlock discover --duckdb warehouse.duckdb
+    llm-airlock discover --csv orders.csv [--table orders]
+    llm-airlock discover --excel export.xlsx
         [--format json|yaml] [--out annotations.json]
         [--sql-comments comments.sql] [--max-rows 500]
 
@@ -30,7 +30,7 @@ from executor.discovery.sources import (
 
 
 def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="fondaco")
+    parser = argparse.ArgumentParser(prog="llm-airlock")
     sub = parser.add_subparsers(dest="command", required=True)
     d = sub.add_parser("discover", help="classify a source locally and propose annotations")
     src = d.add_mutually_exclusive_group(required=True)

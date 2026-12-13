@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """BigQuery adapter against a fake client: dry-run gate, cost/time caps, labels, errors."""
 
 from types import SimpleNamespace
@@ -266,4 +266,4 @@ def test_missing_sdk_is_a_connection_error(monkeypatch):
     monkeypatch.setattr(builtins, "__import__", no_bq)
     with pytest.raises(AdapterError) as err:
         BigQueryAdapter("acme-analytics", "erp").get_schema()
-    assert "fondaco[bigquery]" in str(err.value)
+    assert "llm-airlock[bigquery]" in str(err.value)

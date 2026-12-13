@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Fail-closed branches of the AST label analyser (boundary/policy.py).
 
 Every malformed schema shape and every internal fault must come out

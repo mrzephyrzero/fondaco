@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """Label/egress policy engine (design/label-model.md §2–5).
 
 Evaluates a *validated* plan against schema labels and an endpoint

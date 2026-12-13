@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 the Fondaco contributors
+# Copyright 2026 the llm-airlock contributors
 """FastAPI app: ask → plan → approve → execute, fully audited.
 
 Manual approval is the point, not a limitation: no plan executes without
@@ -129,7 +129,7 @@ def create_app(
     approval_policy: ApprovalPolicy | None = None,
     approver_auth: ApproverAuth | None = None,
 ) -> FastAPI:
-    app = FastAPI(title="Fondaco", description="Data stays home. Plans cross.")
+    app = FastAPI(title="llm-airlock", description="Data stays home. Plans cross.")
     templates = Jinja2Templates(directory=str(_UI_DIR / "templates"))
     app.mount("/static", StaticFiles(directory=str(_UI_DIR / "static")), name="static")
 
