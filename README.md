@@ -6,9 +6,10 @@
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://github.com/mrzephyrzero/fondaco/blob/main/pyproject.toml)
 [![MCP ready](https://img.shields.io/badge/MCP-ready-8A2BE2.svg)](#agents-over-mcp-fondaco-mcp)
 
-**The zero-leakage data firewall and MCP server for AI agents.** Let Claude,
-Cursor and your internal agents query your SQL databases without ever exposing
-raw rows, PII, or schema secrets.
+**A data firewall and MCP server for AI agents over SQL.** Let Claude, Cursor
+and your internal agents answer questions over your databases while the model
+never sees a row: it plans on a labeled schema, and Fondaco validates, enforces
+column-level labels, gets a human approval, runs read-only and audits every step.
 
 > **Data stays home. Plans cross.**
 
@@ -57,7 +58,7 @@ touches data; the code that touches data is small, deterministic, and can't be
 prompted. Reads are enforced read-only at the database itself, not just in
 code. Fondaco V1 is a **reference architecture with a working implementation**:
 the threat model below is closed and every claim in it has a test. v1.0 is
-tagged and on PyPI, but there is no support commitment: see
+feature-complete, but there is no support commitment: see
 [`SECURITY.md`](https://github.com/mrzephyrzero/fondaco/blob/main/SECURITY.md) for what that means.
 
 ### Is it for you?
@@ -91,7 +92,10 @@ uvx --from "fondaco[duckdb]" fondaco demo
 pip install "fondaco[duckdb,mcp]"
 fondaco demo
 
-# 3. Docker
+# 3. straight from GitHub (no PyPI needed)
+uvx --from "fondaco[duckdb] @ git+https://github.com/mrzephyrzero/fondaco" fondaco demo
+
+# 4. Docker
 git clone https://github.com/mrzephyrzero/fondaco && cd fondaco
 docker compose -f docker-compose.demo.yml up
 ```
